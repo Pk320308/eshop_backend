@@ -56,6 +56,15 @@ app.get("/", (req, res) => {
   res.send("<h1>Welcome to ecommerce app</h1>");
 });
 
+//ping send
+app.get("/ping", async (req, res) => {
+    try {
+        await mongoose.connection.db.admin().ping();
+        res.send("DB active");
+    } catch (err) {
+        res.status(500).send("Error");
+    }
+});
 
 //PORT
 const PORT = process.env.PORT || 8000;
